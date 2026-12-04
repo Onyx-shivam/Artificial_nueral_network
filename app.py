@@ -22,24 +22,31 @@ import numpy as np
 from flask import Flask, jsonify, render_template_string, request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "ANN.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "ANN_.pkl")
 SCALER_PATH = os.path.join(BASE_DIR, "scaler.pkl")  # optional
 
 # ----------------------------------------------------------------------------
 # EDIT THIS SECTION: names, labels and the two outcomes shown on the page
 # ----------------------------------------------------------------------------
-APP_TITLE = "Neural predictor"
-POSITIVE_LABEL = "Positive outcome"   # shown when probability >= THRESHOLD
-NEGATIVE_LABEL = "Negative outcome"   # shown when probability <  THRESHOLD
+APP_TITLE = "Customer churn predictor"
+POSITIVE_LABEL = "Likely to leave"   # shown when probability >= THRESHOLD
+NEGATIVE_LABEL = "Likely to stay"    # shown when probability <  THRESHOLD
 THRESHOLD = 0.5
 
-# Your model takes 10 inputs. Put them here in the SAME ORDER as your training
-# columns. Replace the generic names with your real ones, for example:
-#   {"name": "age", "label": "Age", "hint": "e.g. 35"}
-#   {"name": "gender", "label": "Gender", "options": {"0": "Female", "1": "Male"}}
+# Order matches the training columns. Dropdown values are the numbers the model
+# was trained on (Geography and Gender use LabelEncoder's alphabetical order).
 FEATURES = [
-    {"name": f"feature_{i}", "label": f"Feature {i}", "hint": "Enter a number"}
-    for i in range(1, 11)
+    {"name": "CreditScore", "label": "Credit score", "hint": "e.g. 650"},
+    {"name": "Geography", "label": "Country",
+     "options": {"0": "France", "1": "Germany", "2": "Spain"}},
+    {"name": "Gender", "label": "Gender", "options": {"0": "Female", "1": "Male"}},
+    {"name": "Age", "label": "Age", "hint": "e.g. 38"},
+    {"name": "Tenure", "label": "Tenure (years)", "hint": "e.g. 5"},
+    {"name": "Balance", "label": "Account balance", "hint": "e.g. 60000"},
+    {"name": "NumOfProducts", "label": "Number of products", "hint": "e.g. 2"},
+    {"name": "HasCrCard", "label": "Has a credit card", "options": {"1": "Yes", "0": "No"}},
+    {"name": "IsActiveMember", "label": "Is an active member", "options": {"1": "Yes", "0": "No"}},
+    {"name": "EstimatedSalary", "label": "Estimated salary", "hint": "e.g. 70000"},
 ]
 # ----------------------------------------------------------------------------
 
@@ -284,7 +291,7 @@ PAGE = """<!doctype html>
 <main class="wrap">
   <header>
     <h1>{{ title }}</h1>
-    <p>Enter the {{ features|length }} input values and the neural network returns a probability between 0 and 100%.</p>
+    <p>Enter the customer's details and the neural network returns the chance that they leave.</p>
   </header>
 
   <div class="layout">
@@ -341,7 +348,7 @@ PAGE = """<!doctype html>
     pct.textContent = (p * 100).toFixed(1) + '%';
     verdict.classList.remove('error');
     verdict.textContent = positive ? POS : NEG;
-    detail.textContent = 'The model gives ' + (p * 100).toFixed(1) + '% for the positive class. The cut-off is ' + (THRESHOLD * 100).toFixed(0) + '%.';
+    detail.textContent = 'The model puts the chance of this customer leaving at ' + (p * 100).toFixed(1) + '%. The cut-off is ' + (THRESHOLD * 100).toFixed(0) + '%.';
     pulseColor = positive ? '46,230,200' : '255,92,147';
     pulse = 1;
   }
