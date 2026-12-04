@@ -6,7 +6,7 @@ NumPy, so the app does not need TensorFlow. That keeps the Render build small
 and fast, and it fits inside the free instance's memory.
 
 Files that must sit next to this app.py:
-    ANN_.pkl           your model (the name is case-sensitive on Render)
+    ANN.pkl           your model (the name is case-sensitive on Render)
     scaler.pkl         optional, only if you scaled the inputs when you trained
 """
 
@@ -22,7 +22,7 @@ import numpy as np
 from flask import Flask, jsonify, render_template_string, request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "ANN_.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "ANN.pkl")
 SCALER_PATH = os.path.join(BASE_DIR, "scaler.pkl")  # optional
 
 # ----------------------------------------------------------------------------
