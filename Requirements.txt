@@ -1,0 +1,9 @@
+flask
+gunicorn
+numpy
+h5py
+
+# Only if you trained with a scaler and saved it as scaler.pkl, remove the # and use the
+# same scikit-learn version you trained with:
+# scikit-learn
+# joblib
