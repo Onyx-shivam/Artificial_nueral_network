@@ -22,7 +22,7 @@ import numpy as np
 from flask import Flask, jsonify, render_template_string, request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "ANN_.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "ANN.pkl")
 SCALER_PATH = os.path.join(BASE_DIR, "scaler.pkl")  # optional
 
 # ----------------------------------------------------------------------------
